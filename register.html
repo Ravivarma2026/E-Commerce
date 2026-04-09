@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shopping App Auth</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 350px;
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.input-box {
+    margin-bottom: 15px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #4facfe;
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00c6ff;
+}
+
+.toggle {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.toggle a {
+    color: #4facfe;
+    cursor: pointer;
+}
+
+#registerForm {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LOGIN -->
+    <form id="loginForm">
+        <h2>🛍️ Login</h2>
+
+        <div class="input-box">
+            <input type="email" id="loginEmail" placeholder="Email" required>
+        </div>
+
+        <div class="input-box">
+            <input type="password" id="loginPassword" placeholder="Password" required>
+        </div>
+
+        <button  type="submit">Login</button>
+
+
+        <div class="toggle">
+            Don't have an account? 
+            <a onclick="showRegister()">Register</a>
+        </div>
+    </form>
+
+    <!-- REGISTER -->
+    <form id="registerForm">
+        <h2>🛒 Register</h2>
+
+        <div class="input-box">
+            <input type="text" id="name" placeholder="Full Name" required>
+        </div>
+
+        <div class="input-box">
+            <input type="email" id="email" placeholder="Email" required>
+        </div>
+
+        <div class="input-box">
+            <input type="password" id="password" placeholder="Password" required>
+        </div>
+
+        <button type="submit">Register</button>
+
+        <div class="toggle">
+            Already have an account? 
+            <a onclick="showLogin()">Login</a>
+        </div>
+    </form>
+
+</div>
+
+<script>
+// Toggle forms
+function showRegister() {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("registerForm").style.display = "block";
+}
+
+function showLogin() {
+    document.getElementById("registerForm").style.display = "none";
+    document.getElementById("loginForm").style.display = "block";
+}
+
+// ================= REGISTER =================
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    fetch('http://localhost:5000/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, password })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert("✅ Registered Successfully!");
+            showLogin();
+        } else {
+            alert(data.message); // ✅ show real error (duplicate etc.)
+        }
+    })
+    .catch(err => {
+        console.log(err);
+        alert("❌ Server error");
+    });
+});
+
+
+// ================= LOGIN =================
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("loginEmail").value;
+    const password = document.getElementById("loginPassword").value;
+
+    fetch('http://localhost:5000/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+    })
+    .then(res => res.json())
+    .then(data => {
+        console.log(data);
+
+        if (data.success) {
+            alert("✅ Login Successful");
+
+            // ✅ store user id (VERY IMPORTANT)
+            localStorage.setItem("user_id", data.user.id);
+
+            // ✅ redirect
+            window.location.href = "index.html";
+        } else {
+            alert(data.message);
+        }
+    })
+    .catch(err => {
+        console.log(err);
+        alert("❌ Server error");
+    });
+});
+</script>
+
+</body>
+</html>

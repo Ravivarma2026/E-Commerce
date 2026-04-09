@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Cart</title>
+    </head>
+    <body>
+        
+
+    <h2>Products</h2>
+
+    <div>
+        <p>Headphone - ₹2000</p>
+            <button onclick="addToCart('Headphone', 2000)">Add to Cart</button>
+            </div>
+ <div>
+        <p>watch - ₹2500</p>
+            <button onclick="addToCart('watch', 2500)">Add to Cart</button>
+            </div>
+            <div>
+                <p>shoe  - ₹3500</p>
+                    <button onclick="addToCart('shoe', 3500)">Add to Cart</button>
+                    </div>
+
+                    <h2>Cart</h2>
+                    <ul id="cart"></ul>
+
+                    <p>Total: ₹<span id="total">0</span></p>
+
+                    </body>
+                    <script>
+                        let cart = [];
+                        let total = 0;
+
+                        function addToCart(name, price) {
+                            cart.push({name, price});
+                                total += price;
+                                    displayCart();
+                                    }
+
+                                    function displayCart() {
+                                   let cartList = document.getElementById("cart");
+                               cartList.innerHTML = "";
+
+                          cart.forEach(item => {
+                                             let li = document.createElement("li");
+                                             li.textContent = item.name + " - ₹" + item.price;
+                                                    cartList.appendChild(li);
+                                                   });
+
+                                                          document.getElementById("total").textContent = total;
+                                                       }
+                                                        </script>
+                                                       <style>
+                                      body {
+                                font-family: Arial;
+                                               }
+                       button {
+                                    background: green;
+                                     color: white;
+                                            padding: 5px 10px;
+                                                                                                        border: none;
+                                                                                                        }
+                                                                                                        </style>
+                    </html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title style="color: white;">ShopEase</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: Arial;
+            background: radial-gradient(circle at center, #3fd0c9, #0f3d3e 70%);
+            position: relative;
+        }
+
+        body::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/asfalt-dark.png');
+            opacity: 0.3;
+        }
+
+        /* ===== Navbar ===== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            padding: 25px 40px;
+            background: rgba(0,0,0,0.6);
+        }
+
+        .navbar a {
+            color: white;
+            margin-left: 15px;
+            text-decoration: none;
+        }
+
+        .navbar a:hover {
+            color: #00ffcc;
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            color: white;
+        }
+
+        .hero p {
+            color: aliceblue;
+        }
+
+        .hero button {
+            padding: 10px 20px;
+            background: #00ffcc;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* ===== Products ===== */
+        .products {
+            display: grid;
+            flex-direction: row;     /* ✅ makes items in a row */
+            justify-content: center; /* center horizontally */
+            flex-wrap: wrap;         /* allows wrapping if many items */
+             gap: 20px;
+         padding: 20px;
+        }
+        .product {
+            background: rgba(255,255,255,0.95);
+            color: black;
+            width: 200px;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .product{
+            max-width: 900px;
+            margin: auto;
+        }
+        .product:hover {
+            transform: translateY(-5px);
+        }
+
+        .product img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .product button {
+            margin-top: 10px;
+            padding: 8px;
+            background: #0f3d3e;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .product button:hover {
+            background: #00c9a7;
+        }
+    </style>
+</head>
+
+<body>
+<centre>
+    <!-- Navbar -->
+    <div class="navbar">
+        <h2 style="color: aliceblue;">🛍️ ShopEase</h2>
+        <div>
+            <a href="index4.html">Home</a>
+            <a href="register.html">Login</a>
+            <a href="ravi.html">Cart</a>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+        <h1>Welcome to ShopEase</h1>
+        <p>Best deals on everything you love</p>
+        <button>Shop Now</button>
+    </div>
+
+    <!-- Products -->
+    <div class="product">
+     <img src="images/21097e7e6ad6e69f8e4ad99b52c99d11.jpg">
+     <h3>Headphone</h3>
+     <p>₹2000</p>
+        <a href="ravi.html">Add to cart</a>
+        <button onclick="orderProduct('Headphone',2000)">order</button>
+
+        <!-- View Details Button -->
+        <button onclick="window.location.href='headphone.html'">
+          View Details
+        </button>
+</div>
+
+         <div class="product">
+            <img src="images/VESPER_VESPER_ICE.BLU-NAVY_07[1].webp" >
+            <h3>Shoe</h3>
+             <p>₹3500</p>
+             <a href="ravi.html">Add to cart</a>
+            <button onclick="orderProduct('Shoe',3500)">Order</button>
+                 <!-- View Details Button -->
+             <button onclick="window.location.href='shoe.html'">
+               View Details
+             </button>
+</div>
+
+        <div class="product">
+    <img src="images/watch.jpg">
+    <h3>Watch</h3>
+    <p>₹2500</p>
+<a href="file:///D:/ecommerce/ravi.html">Add to cart</a>
+    <button onclick="orderProduct('Watch',2500)">order</button>
+
+    <!-- View Details Button -->
+    <button onclick="window.location.href='watch.html'">
+        View Details
+    </button>
+</div>
+
+    </div>
+
+    <!-- Script -->
+<script>
+
+// ✅ PROTECT PAGE
+const userId = localStorage.getItem("user_id");
+
+if (!userId) {
+    alert("Please login first");
+    window.location.href = "register.html";
+}
+
+// ✅ ORDER FUNCTION
+function orderProduct(name, price) {
+
+    fetch('http://localhost:5000/place-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            user_id: userId,
+            product_name: name,
+            total: price
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert("✅ Order placed for " + name);
+        } else {
+            alert("❌ Order failed");
+        }
+    })
+    .catch(err => {
+        console.log(err);
+        alert("❌ Server error");
+    });
+}
+
+// ✅ LOGOUT
+function logout() {
+    localStorage.removeItem("user_id");
+    alert("Logged out");
+    window.location.href = "register.html";
+}
+
+</script>
+
+
+</body>
+</html>

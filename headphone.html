@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Headphones Details - ShopEase</title>
+
+<style>
+body {
+     margin: 0;
+            font-family: Arial;
+            background: radial-gradient(circle at center, #3fd0c9, #0f3d3e 70%);
+            height: 100vh;
+            position: relative;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background: rgba(0,0,0,0.6);
+}
+
+.navbar a {
+    color: white;
+    margin-left: 15px;
+    text-decoration: none;
+}
+
+.navbar a:hover {
+    color: #00ffcc;
+}
+
+/* Container */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+}
+
+/* Card */
+.product-card {
+    display: flex;
+    gap: 30px;
+    background: rgba(255,255,255,0.95);
+    color: black;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 800px;
+    width: 100%;
+}
+
+/* Image */
+.product-card img {
+    width: 300px;
+    border-radius: 10px;
+}
+
+/* Details */
+.details {
+    flex: 1;
+}
+
+.details h2 {
+    margin-top: 0;
+}
+
+.price {
+    font-size: 24px;
+    color: #1a1a40;
+    font-weight: bold;
+}
+
+/* Button */
+button {
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: #1a1a40;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #6a5acd;
+}
+
+/* Features */
+.features {
+    margin-top: 15px;
+}
+
+.features li {
+    margin-bottom: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <h2>🎧 ShopEase</h2>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="cart.html">Cart</a>
+        <button onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<!-- Product Section -->
+<div class="container">
+    <div class="product-card">
+
+        <!-- Image -->
+        <img src="images/21097e7e6ad6e69f8e4ad99b52c99d11.jpg" alt="Headphones">
+
+        <!-- Details -->
+        <div class="details">
+            <h2>Wireless Headphones Pro</h2>
+            <p class="price">₹1800</p>
+
+            <p>
+                Premium wireless headphones with immersive sound quality and all-day comfort.
+            </p>
+
+            <ul class="features">
+                <li>🎧 High Quality Sound</li>
+                <li>🔇 Noise Cancellation</li>
+                <li>🔋 30 Hours Battery</li>
+                <li>📶 Bluetooth 5.0</li>
+                <li>🎤 Built-in Mic</li>
+            </ul>
+
+            <button onclick="orderProduct('Headphones', 1800)">Buy Now</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- Script -->
+<script>
+
+// ✅ PROTECT PAGE
+const userId = localStorage.getItem("user_id");
+
+if (!userId) {
+    alert("Please login first");
+    window.location.href = "register.html";
+}
+
+// ✅ ORDER FUNCTION
+function orderProduct(name, price) {
+
+    fetch('http://localhost:5000/place-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            user_id: userId,
+            product_name: name,
+            total: price
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert("✅ Order placed for " + name);
+        } else {
+            alert("❌ Order failed");
+        }
+    })
+    .catch(err => {
+        console.log(err);
+        alert("❌ Server error");
+    });
+}
+
+// ✅ LOGOUT
+function logout() {
+    localStorage.removeItem("user_id");
+    alert("Logged out");
+    window.location.href = "register.html";
+}
+
+</script>
+
+
+</body>
+</html>

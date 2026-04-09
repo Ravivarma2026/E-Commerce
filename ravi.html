@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ShopEase Cart</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: radial-gradient(circle at center, #3fd0c9, #0f3d3e 70%);
+            position: relative;
+            min-height: 100vh;
+        }
+
+        body::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/asfalt-dark.png');
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .navbar, .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 30px;
+            background: rgba(0,0,0,0.6);
+        }
+
+        .navbar a {
+            color: white;
+            margin-left: 15px;
+            text-decoration: none;
+        }
+
+        .navbar a:hover {
+            color: #00ffcc;
+        }
+
+        /* Container */
+        .container {
+            padding: 30px;
+            color: white;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        /* Product & Cart Card */
+        .card {
+            background: rgba(255,255,255,0.95);
+            color: black;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 15px auto;
+            max-width: 400px;
+        }
+
+        button {
+            background: #0f3d3e;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00c9a7;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            padding: 5px 0;
+        }
+
+        .total {
+            font-weight: bold;
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <h2 style="color: aliceblue;">🛍️ ShopEase</h2>
+        <div>
+            <a href="index4.html">Home</a>
+            <a href="register.html">Login</a>
+            <a href="#">Cart</a>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <h2>Products</h2>
+
+        <div class="card">
+            <p>Headphone - ₹2000</p>
+            <button onclick="addToCart('Headphone', 2000)">Add to Cart</button>
+        </div>
+<div class="card">
+            <p>shoe - ₹3500</p>
+            <button onclick="addToCart('shoe', 3500)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <p>Watch  - ₹2500</p>
+            <button onclick="addToCart('Watch', 2500)">Add to Cart</button>
+        </div>
+
+        <h2>Your Cart</h2>
+
+        <div class="card">
+            <ul id="cart"></ul>
+            <p class="total">Total: ₹<span id="total">0</span></p>
+        </div>
+
+    </div>
+
+    <script>
+        let cart = [];
+        let total = 0;
+
+        function addToCart(name, price) {
+            cart.push({name, price});
+            total += price;
+            displayCart();
+        }
+
+        function displayCart() {
+            let cartList = document.getElementById("cart");
+            cartList.innerHTML = "";
+
+            cart.forEach(item => {
+                let li = document.createElement("li");
+                li.textContent = item.name + " - ₹" + item.price;
+                cartList.appendChild(li);
+            });
+
+            document.getElementById("total").textContent = total;
+        }
+    </script>
+
+</body>
+</html>

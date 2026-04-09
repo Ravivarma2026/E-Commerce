@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Watch Details - ShopEase</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: radial-gradient(circle at center, #3fd0c9, #0f3d3e 70%);
+    color: white;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background: rgba(0,0,0,0.6);
+}
+
+.navbar a {
+    color: white;
+    margin-left: 15px;
+    text-decoration: none;
+}
+
+.navbar a:hover {
+    color: #00ffcc;
+}
+
+/* Container */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+}
+
+/* Card */
+.product-card {
+    display: flex;
+    gap: 30px;
+    background: rgba(255,255,255,0.95);
+    color: black;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 800px;
+    width: 100%;
+}
+
+/* Image */
+.product-card img {
+    width: 300px;
+    border-radius: 10px;
+}
+
+/* Details */
+.details {
+    flex: 1;
+}
+
+.price {
+    font-size: 24px;
+    color: #0f3d3e;
+    font-weight: bold;
+}
+
+/* Button */
+button {
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: #0f3d3e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00c9a7;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <h2>🛍️ ShopEase</h2>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="register.html">Login</a>
+        <a href="cart.html">Cart</a>
+        <button onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<!-- Product Section -->
+<div class="container">
+    <div class="product-card">
+
+        <img src="images/watch.jpg" alt="Watch">
+
+        <div class="details">
+            <h2>Smart Watch Pro</h2>
+            <p class="price">₹2500</p>
+
+            <p>
+                Stylish smartwatch with advanced features.
+            </p>
+
+            <button onclick="orderProduct('Watch', 2500)">Buy Now</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+// ✅ PROTECT PAGE
+const userId = localStorage.getItem("user_id");
+
+if (!userId) {
+    alert("Please login first");
+    window.location.href = "register.html";
+}
+
+// ✅ ORDER FUNCTION
+function orderProduct(name, price) {
+
+    fetch('http://localhost:5000/place-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            user_id: userId,
+            product_name: name,
+            total: price
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert("✅ Order placed for " + name);
+        } else {
+            alert("❌ Order failed");
+        }
+    })
+    .catch(err => {
+        console.log(err);
+        alert("❌ Server error");
+    });
+}
+
+// ✅ LOGOUT
+function logout() {
+    localStorage.removeItem("user_id");
+    alert("Logged out");
+    window.location.href = "register.html";
+}
+
+</script>
+
+</body>
+</html>
