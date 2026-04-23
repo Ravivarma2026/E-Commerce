@@ -7,12 +7,12 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// ✅ DB CONNECTION (CHECK NAME CAREFULLY)
+//  DB CONNECTION (CHECK NAME CAREFULLY)
 const db = mysql.createConnection({
     host: 'localhost',
     user: 'root',
     password: '',
-    database: 'ecommerce' // ⚠️ make sure this DB exists in phpMyAdmin
+    database: 'ecommerce' //  make sure this DB exists in phpMyAdmin
 });
 
 db.connect(err => {
@@ -23,7 +23,7 @@ db.connect(err => {
     }
 });
 // ================= LOGIN =================
-// ✅ LOGIN API (FIXED)
+//  LOGIN API (FIXED)
 app.post('/login', (req, res) => {
     console.log("🔥 LOGIN API CALLED");
     console.log(req.body);
